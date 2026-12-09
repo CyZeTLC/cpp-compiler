@@ -1,6 +1,7 @@
 package de.cyzetlc;
 
-import de.cyzetlc.expr.ExprImpl.*;
+import de.cyzetlc.expr.Expr;
+import de.cyzetlc.expr.Expr.*;
 import de.cyzetlc.expr.ValueImpl;
 import org.antlr.v4.runtime.CharStreams;
 import org.antlr.v4.runtime.CommonTokenStream;

@@ -1,6 +1,7 @@
 package de.cyzetlc;
 
-import de.cyzetlc.expr.ExprImpl.*;
+import de.cyzetlc.expr.Expr;
+import de.cyzetlc.expr.Expr.*;
 
 public class CppCexprAstBuilder extends CPPBaseVisitor<Object>{
     @Override
@@ -35,7 +36,7 @@ public class CppCexprAstBuilder extends CPPBaseVisitor<Object>{
 
     @Override
     public Object visitUnMinusExpr(CPPParser.UnMinusExprContext ctx) {
-        return new UnMinusExpr(asExpr(visit(ctx.eform())));
+        return new SubExpr(new IntLiteral(0), asExpr(visit(ctx.eform())));
     }
 
     @Override

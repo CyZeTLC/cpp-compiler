@@ -1,6 +1,7 @@
 package de.cyzetlc;
 
-import de.cyzetlc.expr.ExprImpl.*;
+import de.cyzetlc.expr.Expr;
+import de.cyzetlc.expr.Expr.*;
 import de.cyzetlc.expr.ValueImpl.*;
 
 public class InterpreterCint {
@@ -14,7 +15,6 @@ public class InterpreterCint {
                 yield new IntVal(a + b);
             }
 
-            // TODO: SubExpr
             case SubExpr(var l, var r) -> {
                 int a = asInt(eval(l));
                 int b = asInt(eval(r));
