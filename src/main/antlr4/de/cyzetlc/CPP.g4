@@ -1,8 +1,10 @@
 grammar CPP;
 
 // (eform EOF | COMMENT EOF)*
+cvar    : sform* EOF ;
 cexpr   : eform EOF ;
 
+sform   : exprStmt | varDecl | letStmt;
 eform   : '-' eform         #unMinusExpr
         | '(' eform ')'     #bracketExpr
         | eform '*' eform   #mulExpr
@@ -10,10 +12,18 @@ eform   : '-' eform         #unMinusExpr
         | eform '+' eform   #addExpr
         | eform '-' eform   #subExpr
         | INT               #intExpr
+        | ID                #idExpr
         ;
 
-ID      : [a-z][a-zA-Z]* ;
+exprStmt: eform ;
+varDecl : type ID '=' eform? ';' ;
+letStmt : varDecl '{' sform* '}' ;
+
+type    : 'int' | 'bool' ;
+
 INT     : [0-9]+ ;
+BOOL    : 'true' | 'false' ;
+ID      : [a-z][a-zA-Z]* ;
 
 COMMENT : '//' ~[\r\n]* -> skip ;
 WS      : [ \t\n\r] -> skip ;
