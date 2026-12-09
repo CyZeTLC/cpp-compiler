@@ -18,6 +18,7 @@ eform   : '-' eform         #unMinusExpr
 exprStmt: eform ;
 varDecl : type ID '=' eform? ';' ;
 letStmt : varDecl '{' sform* '}' ;
+varExpr : ID ;
 
 type    : 'int' | 'bool' ;
 

@@ -2,6 +2,10 @@ package de.cyzetlc;
 
 import de.cyzetlc.expr.Expr;
 import de.cyzetlc.expr.Expr.*;
+import de.cyzetlc.expr.Stmt;
+import de.cyzetlc.expr.Type;
+
+import java.util.List;
 
 public class CppCexprAstBuilder extends CPPBaseVisitor<Object>{
     @Override
@@ -44,7 +48,7 @@ public class CppCexprAstBuilder extends CPPBaseVisitor<Object>{
         return new IntLiteral(Integer.parseInt(ctx.INT().getText()));
     }
 
-    private Expr asExpr(Object o) {
+    protected Expr asExpr(Object o) {
         if (o instanceof Expr) return (Expr) o;
         throw new RuntimeException("expected expr, got " + o.getClass().getName());
     }

@@ -6,6 +6,8 @@ import de.cyzetlc.expr.ValueImpl;
 import org.antlr.v4.runtime.CharStreams;
 import org.antlr.v4.runtime.CommonTokenStream;
 
+import java.util.List;
+
 public class Main {
     static void main() {
         InterpreterCexpr cexpr = new InterpreterCexpr();
@@ -19,9 +21,9 @@ public class Main {
         CPPLexer lexer = new CPPLexer(CharStreams.fromString(input));
         CommonTokenStream tokens = new CommonTokenStream(lexer);
         CPPParser parser = new CPPParser(tokens);
-        CPPParser.CexprContext tree = parser.cexpr(); // Start-Regel
+        CPPParser.CvarContext tree = parser.cvar(); // Start-Regel
         CppCexprAstBuilder astBuilder = new CppCexprAstBuilder();
-        Expr ast = astBuilder.visitCexpr(tree);
+        Expr ast = (Expr) astBuilder.visitCvar(tree); // wirft natürlich Fehler weil es ja eine Liste ist, aber NameResolver fehtl halt noch
 
         IO.println(tree.toStringTree(parser));  //debug
         InterpreterCexpr interpreterCexpr = new InterpreterCexpr();
